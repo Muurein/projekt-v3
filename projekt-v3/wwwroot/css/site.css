@@ -1,0 +1,300 @@
+* {
+    margin: 0;
+}
+
+body {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 1.2em;
+}
+
+/* NAVIGATION */
+header {
+    height: 80px;
+    background-color: black;
+    color: white;
+}
+
+.main-menu {
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    list-style-type: none;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.main-menu li {
+    margin-top: 25px;
+    font-size: 1.5em;
+}
+
+.main-menu a {
+    text-decoration: none;
+    color: white;
+}
+
+.main-menu a:hover {
+    color:#FFA033;
+    cursor: pointer;
+}
+
+/* helps to show the user where they are */
+#youre-here {
+    text-decoration: underline;
+}
+
+/* page name */
+.headline-primary {
+    text-align: center;
+    margin-top: 2.5em;
+}
+
+/* MAIN CONTENT AND MAIN PAGE*/
+.convert-main {
+    width: 70%;
+    height: auto;
+    padding: 1.2em;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* unit-type headline */
+.headline-secondary {
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 16px;
+    padding-top: 1.2em;
+}
+
+h3 {
+    margin-bottom: 25px;
+}
+
+/* CONVERSION SPACE */
+.unit-section {
+    box-shadow: 2px 2px 30px 2px  rgb(177, 172, 172, 50%);
+    margin-top: 5em;
+}
+
+.unit-type {
+    width: 70%;
+    margin-left: auto;
+    margin-right: auto;
+}  
+
+form {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.label-form {
+    background-color: #FFE3BC;
+    border-bottom: 1px solid black;
+    width: 100%; 
+    height: 40px;
+    line-height: 40px;
+    text-indent: 20px;
+    display: block;
+    font-weight: 600;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+
+/* unit abbrevation */
+.input-wrapper {
+    position: relative;
+}
+
+.unit {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+/* removes arrows in input-space from Chrome, Edge and Safari */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* removes arrows in input-space from Firefox */
+input[type=number] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+/* user input */
+.convert-from {
+    background-color: #FFE3BC;
+    border: none;
+    text-align: center;
+    align-items: center;
+    width: 100%;
+    height: 68px;
+    line-height: 60px;
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 25px;
+    text-align: center;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    display: block;
+}
+
+/* arrow that points to which unit is being converted from which */
+.convert-arrow {
+    display: block;
+    margin-left: 45%;
+    margin-right: auto;
+}
+
+/* result */
+.convert-to {
+    background-color: #FFE3BC;
+    border-bottom: 1px solid black;
+    width: 100%;
+    height: 40px;
+    text-indent: 20px;
+    line-height: 40px;
+    margin-top: 25px;
+    margin-bottom: 0;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+.convert-result {
+    background-color: #FFE3BC;
+    width: 100%;
+    height: 70px;
+    margin-top: 0;
+    text-align: center;
+    line-height: 60px;
+    font-size: 18px;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+/* convert-button*/
+.button-div {
+    width: 240px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.submit-button {
+    background-color: #FFA033;
+    border: none;
+    width: 240px;
+    height: 55px;
+    font-size: 1.1em;
+    margin-top: 40px;
+    margin-bottom: 60px;
+    border-radius: 15px;
+}
+
+.submit-button:hover {
+  cursor: pointer;
+  background-color: #6d502c;
+  color: white;
+}
+
+/* border between units like Cups to Dl/Dl to Cups */
+.border-dashed {
+    border-top: 4px dashed black;
+    margin-bottom: 50px;
+    width: 70%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* border between different types of units, ex. weight and distance */
+.border-solid {
+    border-top: 4px solid black;
+    margin-bottom: 50px;
+    width: 70%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* THE ABOUT-PAGE */
+.p-about
+{
+    box-shadow: 2px 2px 30px 2px  rgb(177, 172, 172, 50%);
+    margin-top: 2m;
+    width: 70%;
+    padding: 2em;
+    margin-left: auto;
+    margin-right: auto;
+
+}
+
+
+/* desktop-version */
+@media (min-width: 1024px) {
+    
+    /* NAVIGATION */
+    .main-menu {
+        width: 50%;
+    }
+
+    /* CONVERSTION SPACE */
+    .convert-main {
+        width: 50%;
+    }
+
+    .unit-section {
+        margin-top: 2em;
+    }
+
+    .unit-type {
+        width: 90%;
+    }
+
+    form {
+        display: flex;
+        margin-left: 14%;
+        margin-right: auto;
+        margin-top: 25px;
+    }
+
+
+    form > div:nth-child(1) {
+        flex: 0 0 38%;
+    }
+
+    form > div:nth-child(2) {
+        flex: 0 0 auto;
+    }
+
+    form > div:nth-child(3) {
+        flex: 0 0 38%;
+    }
+
+
+    .convert-from {
+        width: 100%;
+    }
+
+    .convert-to {
+        margin-top:0;
+    }
+
+    .convert-arrow {
+        transform: rotate(270deg);
+        display: inline-block;
+        margin-left: 20px; 
+        margin-right: 20px; 
+        margin-top: 60px;
+    }
+
+    /* THE ABOUT-PAGE */
+    .p-about {
+        width: 50%;
+    }
+  }

@@ -1,0 +1,445 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+@*Main menu*@
+<header>    
+    <nav>
+        <ul class="main-menu">
+            <li id="youre-here">Startsida</li>
+            <li><a asp-page="/About">Om sidan</a></li>
+        </ul>
+    </nav>
+</header>
+
+@*Application name*@
+<div class="headline-primary"> @*class="text-center"*@
+    <h1>ENHETSKONVERTERAREN</h1>
+    <p>Vilken måttenhet har irriterat dig den här gången?</p>
+</div>
+
+@*Main content*@
+<main class="convert-main">
+
+    @*Cups and deciliters*@
+    <section class="unit-section">
+        <h2 class="headline-secondary">Volym</h2>
+
+        @*Cups to deciliters*@
+        <article class="unit-type">
+
+            <h3 class="headline-secondary">Cups till deciliter</h3>
+
+            <form  id="formCups" method="post" asp-page-handler="CupsToDeciliters">
+                <div class="input-unit">
+                    <label class="label-form">Cups</label>
+
+                    <div class="input-wrapper">
+                        <input class="convert-from" type="number" step="any" asp-for="Cups">
+                        <span class="unit">cup(s)</span> 
+                    </div>
+                </div>
+                
+                @*made by https://www.figma.com/design/5DJn7cSqJUpYCKzf6J2aKU/8-000-Free-Icons---Open-Source-Icon-set--Community-?node-id=1-3&p=f&t=TaPvUUL551QxYC0L-0 *@
+                <div>
+                    <svg class="convert-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="30" viewBox="0 0 20 30" fill="none">
+                        <path d="M9.50658 1.50001L9.53821 28.1997" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M1.49996 21.0744L9.53565 28.186L17.5647 20.9758" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h4 class="convert-to">Deciliter</h4>
+                    @if (Model.DecilitersResult != null) {
+                        <p class="convert-result">@Model.DecilitersResult.Value.ToString(format: "0.##") dl</p>
+                    } else {
+                        @*to make sure the colored box is always visible*@
+                        <p class="convert-result"></p> 
+                    }
+                </div>
+            </form>
+
+            <div class="button-div">
+                <button form="formCups" type="submit" class="submit-button">Konvertera!</button>
+            </div>
+
+        </article>
+
+        <p class="border-dashed"></p>
+
+        @*Deciliters to cups*@
+        <article class="unit-type">
+
+            <h3 class="headline-secondary">Deciliter till cups</h3>
+
+            <form id="formDeciliter" method="post" asp-page-handler="DecilitersToCups">
+                <div class="input-unit">
+                    <label class="label-form">Deciliter</label>
+
+                    <div class="input-wrapper">
+                        <input class="convert-from" type="number" step="any" asp-for="Deciliters">
+                        <span class="unit">dl</span> 
+                    </div>
+                </div>
+
+                <div>
+                    <svg class="convert-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="30" viewBox="0 0 20 30" fill="none">
+                        <path d="M9.50658 1.50001L9.53821 28.1997" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M1.49996 21.0744L9.53565 28.186L17.5647 20.9758" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h4 class="convert-to">Cups</h4>
+                    @if (Model.CupsResult != null) {
+                        <p class="convert-result">@Model.CupsResult.Value.ToString(format: "0.##") cup(s)</p>
+                    } else {
+                        <p class="convert-result"></p> 
+                    }
+                </div>
+            </form>
+
+            <div class="button-div">
+                <button form="formDeciliter" type="submit" class="submit-button">Konvertera!</button>
+            </div>
+
+        </article>
+    </section>
+
+
+    @*Ounces and grams*@
+    <section class="unit-section">
+        <h2 class="headline-secondary">Vikt</h2>
+
+        @*Ounces to grams*@
+        <article class="unit-type">
+
+            <h3 class="headline-secondary">Ounces till gram</h3>
+
+            <form id="formOunces" method="post" asp-page-handler="OuncesToGrams">
+                <div class="input-unit">
+                    <label class="label-form">Ounces</label>
+
+                    <div class="input-wrapper">
+                        <input class="convert-from" type="number" step="any" asp-for="Ounces">
+                        <span class="unit">oz</span> 
+                    </div>
+                </div>
+
+                <div>
+                    <svg class="convert-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="30" viewBox="0 0 20 30" fill="none">
+                        <path d="M9.50658 1.50001L9.53821 28.1997" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M1.49996 21.0744L9.53565 28.186L17.5647 20.9758" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h4 class="convert-to">Gram</h4>
+                    @if (Model.GramsResult != null) {
+                        <p class="convert-result">@Model.GramsResult.Value.ToString(format: "0.##") g</p>
+                    } else {
+                        <p class="convert-result"></p>
+                    }
+                </div>
+            </form>
+
+            <div class="button-div">
+                    <button form="formOunces" type="submit" class="submit-button">Konvertera!</button>
+            </div>
+
+        </article>
+
+        <p class="border-dashed"></p>
+
+        @*Grams to ounces*@
+        <article class="unit-type">
+            
+            <h3 class="headline-secondary">Gram till ounces</h3>
+
+            <form id="formGrams" method="post" asp-page-handler="GramsToOunces">
+                <div class="input-unit">
+                    <label class="label-form">Gram</label>
+
+                    <div class="input-wrapper">
+                        <input class="convert-from" type="number" step="any" asp-for="Grams">
+                        <span class="unit">g</span> 
+                    </div>
+                </div>
+
+                <div>
+                    <svg class="convert-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="30" viewBox="0 0 20 30" fill="none">
+                        <path d="M9.50658 1.50001L9.53821 28.1997" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M1.49996 21.0744L9.53565 28.186L17.5647 20.9758" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h4 class="convert-to">Ounces</h4>
+                    @if (Model.OuncesResult != null) {
+                        <p class="convert-result">@Model.OuncesResult.Value.ToString(format: "0.##") oz</p>
+                    } else {
+                        <p class="convert-result"></p> 
+                    }
+                </div>
+            </form>
+
+            <div class="button-div">
+                <button form="formGrams" type="submit" class="submit-button">Konvertera!</button>
+            </div>
+
+        </article>
+
+        <p class="border-solid"></p>
+
+        @*Pounds and kilograms*@
+        @*Pounds to kilograms*@
+        <article class="unit-type">
+
+            <h3 class="headline-secondary">Pounds till kilogram</h3>
+
+            <form id="formPounds" method="post" asp-page-handler="PoundsToKilograms">
+                <div class="input-unit">
+                    <label class="label-form">Pounds</label>
+
+                    <div class="input-wrapper">
+                        <input class="convert-from" type="number" step="any" asp-for="Pounds">
+                        <span class="unit">lb</span> 
+                    </div>
+                </div>
+
+                <div>
+                    <svg class="convert-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="30" viewBox="0 0 20 30" fill="none">
+                        <path d="M9.50658 1.50001L9.53821 28.1997" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M1.49996 21.0744L9.53565 28.186L17.5647 20.9758" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h4 class="convert-to">Kilogram</h4>
+                    @if (Model.KilogramsResult != null) {
+                        <p class="convert-result">@Model.KilogramsResult.Value.ToString(format: "0.##") kg</p>
+                    } else {
+                        <p class="convert-result"></p> 
+                    }
+                </div>
+            </form>
+
+            <div class="button-div">
+                <button form="formPounds" type="submit" class="submit-button">Konvertera!</button>
+            </div>
+
+        </article>
+    
+
+        <p class="border-dashed"></p>
+
+        @*Kilograms to pounds*@
+            <article class="unit-type">
+
+            <h3 class="headline-secondary">Kilogram till pounds</h3>
+
+            <form id="formKilograms" method="post" asp-page-handler="KilogramsToPounds">
+                <div class="input-unit">
+                    <label class="label-form">Kilogram</label>
+
+                    <div class="input-wrapper">
+                        <input class="convert-from" type="number" step="any" asp-for="Kilograms"> 
+                        <span class="unit">kg</span> 
+                    </div>
+                </div>
+
+                <div>
+                    <svg class="convert-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="30" viewBox="0 0 20 30" fill="none">
+                        <path d="M9.50658 1.50001L9.53821 28.1997" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M1.49996 21.0744L9.53565 28.186L17.5647 20.9758" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h4 class="convert-to">Pounds</h4>
+                    @if (Model.PoundsResult != null) {
+                        <p class="convert-result">@Model.PoundsResult.Value.ToString(format: "0.##") lb</p>
+                    } else {
+                        <p class="convert-result"></p> 
+                    }
+                </div>
+            </form>
+            
+            <div class="button-div">
+                <button form="formKilograms" type="submit" class="submit-button">Konvertera!</button>
+            </div>
+
+        </article>
+    </section>
+
+
+    @*Miles and kilometers*@
+    <section class="unit-section">
+        <h2 class="headline-secondary">Avstånd</h2>
+
+        @*Miles to kilometers*@
+        <article class="unit-type">
+            
+            <h3 class="headline-secondary">Miles till kilometer</h3>
+
+            <form id="formMiles" method="post" asp-page-handler="MilesToKilometers">
+                <div class="input-unit">
+                    <label class="label-form">Miles</label>
+
+                    <div class="input-wrapper">
+                        <input class="convert-from" type="number" step="any" asp-for="Miles">
+                        <span class="unit">mile(s)</span> 
+                    </div>
+                </div>
+
+                <div>
+                    <svg class="convert-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="30" viewBox="0 0 20 30" fill="none">
+                        <path d="M9.50658 1.50001L9.53821 28.1997" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M1.49996 21.0744L9.53565 28.186L17.5647 20.9758" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h4 class="convert-to">Kilometer</h4>
+                    @if (Model.KilometersResult != null) {
+                        <p class="convert-result">@Model.KilometersResult.Value.ToString(format: "0.##") km</p>
+                    } else {
+                        <p class="convert-result"></p> 
+                    }
+                </div>
+            </form>
+            
+            <div class="button-div">
+                <button form="formMiles" type="submit" class="submit-button">Konvertera!</button>
+            </div>
+
+        </article>
+
+        <p class="border-dashed"></p>
+
+        @*Kilometers to miles*@
+        <article class="unit-type">
+            <h3 class="headline-secondary">Kilometer till Miles</h3>
+
+            <form id="formKilometers" method="post" asp-page-handler="KilometersToMiles">
+                <div class="input-unit">
+                    <label class="label-form">Kilometer</label>
+
+                    <div class="input-wrapper">
+                        <input class="convert-from" type="number" step="any" asp-for="Kilometers"> 
+                        <span class="unit">km</span> 
+                    </div>
+                </div>
+
+                <div>
+                    <svg class="convert-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="30" viewBox="0 0 20 30" fill="none">
+                        <path d="M9.50658 1.50001L9.53821 28.1997" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M1.49996 21.0744L9.53565 28.186L17.5647 20.9758" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h4 class="convert-to">Miles</h4>
+                    @if (Model.MilesResult != null) {
+                        <p class="convert-result">@Model.MilesResult.Value.ToString(format: "0.##") miles(s)</p>
+                    } else {
+                        <p class="convert-result"></p> 
+                    }
+                </div>
+            </form>
+
+            <div class="button-div">
+                <button form="formKilometers" type="submit" class="submit-button">Konvertera!</button>
+            </div>
+
+        </article>
+    </section>
+
+    @*Feet and centimeter*@
+    <section class="unit-section">
+        <h2 class="headline-secondary">Längd</h2>
+
+        @*Feet to centimeter*@
+        <article class="unit-type">
+                
+            <h3 class="headline-secondary">Feet till centimeter</h3>
+
+            <form id="formFeet" method="post" asp-page-handler="FeetToCentimeters">
+                <div class="input-unit">
+                    <label class="label-form">Feet</label>
+
+                    <div class="input-wrapper">
+                        <input class="convert-from" type="number" step="any" asp-for="Feet"> 
+                        <span class="unit">ft</span> 
+                    </div>
+                </div>
+
+                <div>
+                    <svg class="convert-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="30" viewBox="0 0 20 30" fill="none">
+                        <path d="M9.50658 1.50001L9.53821 28.1997" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M1.49996 21.0744L9.53565 28.186L17.5647 20.9758" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h4 class="convert-to">Centimeter</h4>
+                    @if (Model.CentimetersResult != null) {
+                        <p class="convert-result">@Model.CentimetersResult.Value.ToString(format: "0.##") cm</p>
+                    } else {
+                        <p class="convert-result"></p> 
+                    }
+                </div>
+            </form>
+
+            <div class="button-div">
+                <button form="formFeet" type="submit" class="submit-button">Konvertera!</button>
+            </div>
+
+        </article>
+
+        <p class="border-dashed"></p>
+
+        @*Centimeters to feet*@
+        <article class="unit-type">
+            <h3 class="headline-secondary">Centimeter till feet</h3>
+
+            <form id="formCentimeters" method="post" asp-page-handler="CentimetersToFeet">
+                <div class="input-unit">
+                    <label class="label-form">Centimeter</label>
+
+                    <div class="input-wrapper">
+                        <input class="convert-from" type="number" step="any" asp-for="Centimeters"> 
+                        <span class="unit">cm</span> 
+                    </div>
+                </div>
+
+                <div>
+                    <svg class="convert-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="30" viewBox="0 0 20 30" fill="none">
+                        <path d="M9.50658 1.50001L9.53821 28.1997" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M1.49996 21.0744L9.53565 28.186L17.5647 20.9758" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h4 class="convert-to">Feet</h4>
+                    @if (Model.FeetResult != null) {
+                        <p class="convert-result">@Model.FeetResult.Value.ToString(format: "0.##") ft</p>
+                    } else {
+                        <p class="convert-result"></p> 
+                    }
+                </div>
+            </form>
+
+            <div class="button-div">
+                <button form="formCentimeters" type="submit" class="submit-button">Konvertera!</button>
+            </div>
+
+        </article>
+    </section>
+
+</main>
+
+
+
